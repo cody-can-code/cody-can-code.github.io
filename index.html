@@ -8,7 +8,7 @@
       name="description"
       content="Cody Martin is a software engineering leader building platforms and products with vision, empathy, and a focus on experience."
     />
-    <title>Cody Martin — Software Engineering Leader</title>
+    <title>Cody Martin: Software Engineering Leader</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
@@ -34,28 +34,44 @@
           <h1 id="hero-title"><em>Build</em> platforms.<br /><em>Elevate</em> teams.<br /><em>Shape</em> experiences.</h1>
           <p class="hero-intro">
             Software Engineering Leader with 10+ years building cloud-native platforms and developer tools.
-            I bring vision and empathy to the work—and believe experience is critical to whether good technology gets used.
+            I bring vision and empathy to the work. I believe experience is critical to whether good technology gets used.
           </p>
           <a class="text-link" href="#approach">A little about how I work <span aria-hidden="true">↓</span></a>
         </div>
 
         <aside class="clue-card" aria-label="A small clue about my approach">
-          <div class="card-topline">
-            <span class="card-kicker">A small clue</span>
-            <span class="card-number">01 / 03</span>
-          </div>
           <p class="clue-label">Across</p>
           <p class="clue-text">A point of view, shared by a team, made real (6)</p>
-          <div class="answer-slots" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
+          <form class="guess-form" id="clue-form">
+            <fieldset class="guess-fieldset" aria-describedby="guess-feedback guess-count">
+              <legend>Your guess</legend>
+              <div class="answer-slots" role="group" aria-label="Enter the six letters of your guess">
+                <input class="answer-letter" type="text" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Letter 1 of 6" />
+                <input class="answer-letter" type="text" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Letter 2 of 6" />
+                <input class="answer-letter" type="text" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Letter 3 of 6" />
+                <input class="answer-letter" type="text" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Letter 4 of 6" />
+                <input class="answer-letter" type="text" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Letter 5 of 6" />
+                <input class="answer-letter" type="text" maxlength="1" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Letter 6 of 6" />
+              </div>
+            </fieldset>
+            <div class="guess-meta">
+              <p class="guess-feedback" id="guess-feedback" role="status" aria-live="polite">Six letters. Take a guess.</p>
+              <span class="guess-count" id="guess-count">0 guesses</span>
+            </div>
+          </form>
           <div class="clue-bottom">
-            <span class="clue-note">The best work starts with a clear why.</span>
             <button class="reveal-button" type="button" aria-expanded="false" aria-controls="clue-answer">
               Reveal answer <span aria-hidden="true">+</span>
             </button>
           </div>
-          <p class="clue-answer" id="clue-answer" aria-live="polite" hidden><strong>VISION</strong> — direction people can believe in, and build toward together.</p>
+          <div class="answer-card" id="clue-answer" aria-live="polite" aria-atomic="true" hidden>
+            <span class="answer-card-spark" aria-hidden="true">✦</span>
+            <div>
+              <p class="answer-card-label">The answer</p>
+              <p class="answer-card-word">VISION</p>
+              <p class="answer-card-copy">Direction people can believe in and build toward together.</p>
+            </div>
+          </div>
           <span class="card-spark" aria-hidden="true">✳</span>
         </aside>
         <div class="hero-footnote"><span>01</span> People first. Product always.</div>
