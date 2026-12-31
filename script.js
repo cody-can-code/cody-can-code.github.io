@@ -112,7 +112,7 @@ function revealAnswer(message) {
   answerCard.hidden = false;
   revealButton.setAttribute('aria-expanded', 'true');
   revealButton.disabled = true;
-  revealButton.innerHTML = 'Answer revealed <span aria-hidden="true">✓</span>';
+  revealButton.innerHTML = 'Answer revealed <svg class="reveal-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3.2 3.2L13 4.5" /></svg>';
   letterInputs.forEach((input) => { input.disabled = true; });
   guessFeedback.textContent = message;
   guessFeedback.dataset.state = 'correct';
