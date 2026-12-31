@@ -3,6 +3,42 @@ const guessFeedback = document.querySelector('#guess-feedback');
 const guessCount = document.querySelector('#guess-count');
 const revealButton = document.querySelector('.reveal-button');
 const answerCard = document.querySelector('#clue-answer');
+const themeToggles = [...document.querySelectorAll('.theme-toggle')];
+
+const savedTheme = (() => {
+  try {
+    return localStorage.getItem('cody-site-theme');
+  } catch {
+    return null;
+  }
+})();
+const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+let isDarkMode = savedTheme ? savedTheme === 'dark' : prefersDark;
+
+function updateTheme() {
+  const theme = isDarkMode ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
+  themeToggles.forEach((button) => {
+    const action = isDarkMode ? 'Switch to light mode' : 'Switch to dark mode';
+    button.setAttribute('aria-label', action);
+    button.setAttribute('aria-pressed', String(isDarkMode));
+    button.title = action;
+  });
+}
+
+updateTheme();
+
+themeToggles.forEach((button) => {
+  button.addEventListener('click', () => {
+    isDarkMode = !isDarkMode;
+    updateTheme();
+    try {
+      localStorage.setItem('cody-site-theme', isDarkMode ? 'dark' : 'light');
+    } catch {
+      // The selected theme still applies for this page view when storage is unavailable.
+    }
+  });
+});
 
 const solution = 'VISION';
 let guesses = 0;
